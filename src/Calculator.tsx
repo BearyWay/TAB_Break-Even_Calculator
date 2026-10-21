@@ -90,7 +90,7 @@ function Calculator() {
         <div className="mb-6">
           <div className="flex items-center justify-between mb-2">
             <img
-              src="/tab_logo_-_2_color_-_small.jpg"
+              src={`${import.meta.env.BASE_URL}tab_logo_-_2_color_-_small.jpg`}
               alt="TAB - The Alternative Board"
               className="h-16 md:h-20 w-auto"
             />

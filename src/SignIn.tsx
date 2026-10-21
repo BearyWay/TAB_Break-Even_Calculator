@@ -102,7 +102,7 @@ function SignIn({ onSignIn }: SignInProps) {
           <div className="w-full max-w-md">
             <div className="text-center mb-10">
               <img
-                src="/tab_logo_-_2_color_-_small.jpg"
+                src={`${import.meta.env.BASE_URL}tab_logo_-_2_color_-_small.jpg`}
                 alt="TAB - The Alternative Board"
                 className="h-20 w-auto mx-auto mb-8"
               />
