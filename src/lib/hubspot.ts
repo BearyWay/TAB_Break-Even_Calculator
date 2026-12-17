@@ -2,7 +2,7 @@ const SUBMISSION_ENDPOINT =
   'https://api.hsforms.com/submissions/v3/integration/submit/285855/59822490-c61b-4838-8b11-7ebdc2a67bd9';
 
 const PROCESSING_NOTICE_TEXT =
-  'TAB processes your email address to grant you access to this tool. See our privacy policy for details.';
+  'By continuing, you agree that TAB may process your email address to provide access to this tool. See our Privacy Policy.';
 
 const MARKETING_CHECKBOX_TEXT =
   'I agree that TAB may send me information deemed relevant to me and my business.';
