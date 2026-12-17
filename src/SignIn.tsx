@@ -137,7 +137,7 @@ function SignIn({ onSignIn }: SignInProps) {
               <button
                 type="submit"
                 disabled={isLoading || !email}
-                className="w-full h-12 rounded-lg bg-[#0A153C] text-white text-base font-semibold hover:bg-[#131F56] transition-colors disabled:cursor-not-allowed disabled:opacity-70 mt-6"
+                className="w-full h-12 rounded-lg bg-[#0A153C] text-white text-base font-semibold hover:bg-[#131F56] transition-colors disabled:cursor-not-allowed mt-6"
               >
                 {isLoading ? 'Loading...' : 'Continue'}
               </button>
