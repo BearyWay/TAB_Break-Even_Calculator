@@ -1,9 +1,19 @@
+import { useEffect, useRef } from 'react';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import SignIn from './SignIn';
 import Calculator from './Calculator';
+import { trackEvent } from './lib/analytics';
 
 function AppContent() {
   const { user, isLoading, signIn } = useAuth();
+  const accessTrackedRef = useRef(false);
+
+  useEffect(() => {
+    if (user && !isLoading && !accessTrackedRef.current) {
+      accessTrackedRef.current = true;
+      trackEvent('tool_access');
+    }
+  }, [user, isLoading]);
 
   if (isLoading) {
     return (

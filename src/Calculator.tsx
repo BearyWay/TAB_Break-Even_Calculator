@@ -1,6 +1,7 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { ChevronDown, Info, LogOut } from 'lucide-react';
 import { useAuth } from './contexts/AuthContext';
+import { trackEvent } from './lib/analytics';
 
 function Calculator() {
   const { user, calculatorData, signOut, updateCalculatorData } = useAuth();
@@ -22,6 +23,24 @@ function Calculator() {
   const [showSalesMarketingInfo, setShowSalesMarketingInfo] = useState<boolean>(false);
   const [showGeneralAdminInfo, setShowGeneralAdminInfo] = useState<boolean>(false);
   const [showDesiredProfitInfo, setShowDesiredProfitInfo] = useState<boolean>(false);
+
+  const startTrackedRef = useRef(false);
+  const completeTrackedRef = useRef(false);
+
+  const handleFirstInteraction = () => {
+    if (!startTrackedRef.current) {
+      startTrackedRef.current = true;
+      trackEvent('tool_start');
+    }
+  };
+
+  const handleToggleExplanation = () => {
+    if (!completeTrackedRef.current && !showStep3Explanation) {
+      completeTrackedRef.current = true;
+      trackEvent('tool_complete');
+    }
+    setShowStep3Explanation(!showStep3Explanation);
+  };
 
   useEffect(() => {
     if (calculatorData) {
@@ -46,7 +65,9 @@ function Calculator() {
           desired_profit: desiredProfit,
           cogs_percent: cogsPercent,
           variable_op_costs_percent: variableOpCostsPercent,
-        });
+        })
+          .then(() => trackEvent('tool_save'))
+          .catch(() => {});
       }
     }, 1000);
 
@@ -55,7 +76,6 @@ function Calculator() {
 
   const fixedCosts = facilitiesLocation + salariesBenefits + salesMarketing + generalAdmin;
   const fixedExpenses = fixedCosts;
-  const laborCosts = salariesBenefits;
   const totalDollars = fixedCosts + desiredProfit;
   const totalDollarsBreakEven = fixedCosts;
   const gpMarginPercent = 100 - cogsPercent;
@@ -149,7 +169,10 @@ function Calculator() {
                         <input
                           type="text"
                           value={formatNumber(facilitiesLocation)}
-                          onChange={(e) => handleNumberInput(e.target.value, setFacilitiesLocation)}
+                          onChange={(e) => {
+                            handleFirstInteraction();
+                            handleNumberInput(e.target.value, setFacilitiesLocation);
+                          }}
                           onFocus={(e) => e.target.select()}
                           className="w-full pl-7 pr-3 py-2 border-2 border-slate-200 rounded-lg focus:border-[#1e5ba8] focus:outline-none text-sm font-medium text-right"
                         />
@@ -184,7 +207,10 @@ function Calculator() {
                         <input
                           type="text"
                           value={formatNumber(salariesBenefits)}
-                          onChange={(e) => handleNumberInput(e.target.value, setSalariesBenefits)}
+                          onChange={(e) => {
+                            handleFirstInteraction();
+                            handleNumberInput(e.target.value, setSalariesBenefits);
+                          }}
                           onFocus={(e) => e.target.select()}
                           className="w-full pl-7 pr-3 py-2 border-2 border-slate-200 rounded-lg focus:border-[#1e5ba8] focus:outline-none text-sm font-medium text-right"
                         />
@@ -219,7 +245,10 @@ function Calculator() {
                         <input
                           type="text"
                           value={formatNumber(salesMarketing)}
-                          onChange={(e) => handleNumberInput(e.target.value, setSalesMarketing)}
+                          onChange={(e) => {
+                            handleFirstInteraction();
+                            handleNumberInput(e.target.value, setSalesMarketing);
+                          }}
                           onFocus={(e) => e.target.select()}
                           className="w-full pl-7 pr-3 py-2 border-2 border-slate-200 rounded-lg focus:border-[#1e5ba8] focus:outline-none text-sm font-medium text-right"
                         />
@@ -254,7 +283,10 @@ function Calculator() {
                         <input
                           type="text"
                           value={formatNumber(generalAdmin)}
-                          onChange={(e) => handleNumberInput(e.target.value, setGeneralAdmin)}
+                          onChange={(e) => {
+                            handleFirstInteraction();
+                            handleNumberInput(e.target.value, setGeneralAdmin);
+                          }}
                           onFocus={(e) => e.target.select()}
                           className="w-full pl-7 pr-3 py-2 border-2 border-slate-200 rounded-lg focus:border-[#1e5ba8] focus:outline-none text-sm font-medium text-right"
                         />
@@ -308,7 +340,10 @@ function Calculator() {
                     <input
                       type="text"
                       value={formatNumber(desiredProfit)}
-                      onChange={(e) => handleNumberInput(e.target.value, setDesiredProfit)}
+                      onChange={(e) => {
+                        handleFirstInteraction();
+                        handleNumberInput(e.target.value, setDesiredProfit);
+                      }}
                       onFocus={(e) => e.target.select()}
                       className="w-full pl-7 pr-3 py-2 border-2 border-blue-200 rounded-lg focus:border-blue-500 focus:outline-none text-lg font-medium text-right"
                     />
@@ -387,7 +422,10 @@ function Calculator() {
                         <input
                           type="number"
                           value={cogsPercent}
-                          onChange={(e) => setCogsPercent(Number(e.target.value) || 0)}
+                          onChange={(e) => {
+                            handleFirstInteraction();
+                            setCogsPercent(Number(e.target.value) || 0);
+                          }}
                           onFocus={(e) => e.target.select()}
                           className="w-full pr-7 pl-2 py-1.5 border-2 border-slate-200 rounded-lg focus:border-[#1e5ba8] focus:outline-none text-sm font-medium"
                           min="0"
@@ -421,7 +459,10 @@ function Calculator() {
                         <input
                           type="number"
                           value={variableOpCostsPercent}
-                          onChange={(e) => setVariableOpCostsPercent(Number(e.target.value) || 0)}
+                          onChange={(e) => {
+                            handleFirstInteraction();
+                            setVariableOpCostsPercent(Number(e.target.value) || 0);
+                          }}
                           onFocus={(e) => e.target.select()}
                           className="w-full pr-7 pl-2 py-1.5 border-2 border-slate-200 rounded-lg focus:border-[#1e5ba8] focus:outline-none text-sm font-medium"
                           min="0"
@@ -548,7 +589,7 @@ function Calculator() {
               {/* Step 4 Explanation Button */}
               <div className="flex justify-center mt-3">
                 <button
-                  onClick={() => setShowStep3Explanation(!showStep3Explanation)}
+                  onClick={handleToggleExplanation}
                   className="bg-green-600 text-white px-6 py-2 rounded-lg font-semibold text-sm hover:bg-green-700 transition-colors inline-flex items-center justify-center gap-2"
                 >
                   Explanation and <span className="text-green-200">Proof</span>
