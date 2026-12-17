@@ -33,7 +33,7 @@ function SignIn({ onSignIn }: SignInProps) {
     <div className="min-h-screen flex items-center justify-center p-4 bg-[#E8EDF2]">
       <div className="w-full max-w-[1040px] bg-white rounded-xl shadow-lg overflow-hidden flex flex-col lg:flex-row">
         {/* Email access form (left on desktop, first on mobile) */}
-        <div className="lg:w-1/2 flex items-center justify-center p-8 lg:p-12 bg-white order-2 lg:order-1">
+        <div className="lg:w-1/2 flex items-center justify-center p-8 lg:p-12 bg-white">
           <div className="w-full max-w-md">
             <div className="text-center mb-8">
               <img
@@ -104,7 +104,7 @@ function SignIn({ onSignIn }: SignInProps) {
         </div>
 
         {/* Break-Even section (right on desktop, second on mobile) */}
-        <div className="lg:w-1/2 bg-[#002F5A] text-white p-8 lg:p-12 flex flex-col justify-between order-1 lg:order-2">
+        <div className="lg:w-1/2 bg-[#002F5A] text-white p-8 lg:p-12 flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-3 mb-6">
               <span className="w-12 h-12 rounded-lg bg-[#0A153C] flex items-center justify-center">
