@@ -1,120 +1,107 @@
 import { useState } from 'react';
-import { Calculator, Clock, DollarSign, Percent } from 'lucide-react';
+import { Calculator, TrendingUp, Target, BarChart3 } from 'lucide-react';
+import { submitHubSpotRegistration } from './lib/hubspot';
 
 interface SignInProps {
-  onSignIn: (email: string) => void;
+  onSignIn: (email: string) => Promise<void>;
 }
+
+const MARKETING_CHECKBOX_TEXT =
+  'I agree that TAB may send me information deemed relevant to me and my business.';
+
+const PRIVACY_POLICY_URL = 'https://www.thealternativeboard.com/privacy-policy';
 
 function SignIn({ onSignIn }: SignInProps) {
   const [email, setEmail] = useState('');
+  const [marketingOptIn, setMarketingOptIn] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email || !email.includes('@')) return;
+    const trimmedEmail = email.toLowerCase().trim();
+    if (!trimmedEmail || !trimmedEmail.includes('@')) return;
 
     setIsLoading(true);
-    await onSignIn(email.toLowerCase().trim());
+    // Registration must never block tool access: submit without awaiting it
+    // through the sign-in path, and swallow any failure.
+    submitHubSpotRegistration(trimmedEmail, marketingOptIn);
+    await onSignIn(trimmedEmail);
     setIsLoading(false);
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-slate-50">
-      <div className="max-w-[1400px] w-full bg-white rounded-2xl shadow-xl overflow-hidden flex min-h-[900px]">
-        {/* Left Side - Features */}
-        <div className="hidden lg:flex lg:w-1/2 h-full bg-gradient-to-b from-[#267ffc] to-[#267ffc] text-white p-12 flex-col justify-between">
+    <div className="min-h-screen flex items-center justify-center p-4 bg-[#E8EDF2]">
+      <div className="w-full max-w-[1040px] bg-white rounded-xl shadow-lg overflow-hidden flex flex-col lg:flex-row">
+        {/* Left panel - Denim Blue inset */}
+        <div className="lg:w-1/2 bg-[#002F5A] text-white p-8 lg:p-12 flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-3 mb-6">
-              <Calculator className="w-8 h-8" />
-              <h1 className="text-2xl font-bold">TAB Break-Even Calculator</h1>
+              <span className="w-12 h-12 rounded-lg bg-[#0A153C] flex items-center justify-center">
+                <Calculator className="w-7 h-7 text-white" />
+              </span>
+              <span className="text-lg font-semibold text-white/90">
+                Break-Even Calculator
+              </span>
             </div>
 
-            <h2 className="text-5xl font-bold mb-8 leading-tight">
-              Know How Your Business Makes Money
-            </h2>
+            <h1 className="text-3xl lg:text-[40px] leading-[1.2] font-bold mb-4">
+              Know When Your Business Becomes Profitable.
+            </h1>
+            <div className="w-16 h-1.5 bg-[#F78F3F] rounded-full mb-10"></div>
 
-            <div className="space-y-8">
-              {/* Feature 1 */}
+            <div className="space-y-6">
               <div className="flex gap-4">
-                <div className="flex-shrink-0 w-14 h-14 bg-[#1a4278] rounded-xl flex items-center justify-center">
-                  <Clock className="w-7 h-7" />
+                <div className="flex-shrink-0 w-12 h-12 bg-[#0A153C] rounded-lg flex items-center justify-center">
+                  <TrendingUp className="w-6 h-6 text-white" />
                 </div>
-                <div>
-                  <h3 className="text-xl font-semibold mb-2">Enter Your Fixed Costs</h3>
-                  <p className="text-blue-100 leading-relaxed text-base">
-                    Add the fixed ongoing expenses your business must pay. Your "operating nut".
-                  </p>
-                </div>
+                <p className="text-white/90 leading-relaxed">
+                  Understand how much revenue you need to cover your costs.
+                </p>
               </div>
 
-              {/* Feature 2 */}
-              <div className="flex gap-3">
-                <div className="flex-shrink-0 w-14 h-14 bg-[#1a4278] rounded-xl flex items-center justify-center">
-                  <DollarSign className="w-7 h-7" />
+              <div className="flex gap-4">
+                <div className="flex-shrink-0 w-12 h-12 bg-[#0A153C] rounded-lg flex items-center justify-center">
+                  <BarChart3 className="w-6 h-6 text-white" />
                 </div>
-                <div>
-                  <h3 className="text-xl font-semibold mb-2">Enter Your Profit Goal</h3>
-                  <p className="text-blue-100 leading-relaxed text-base">
-                    Tell us how much profit you want your business to generate.
-                  </p>
-                </div>
+                <p className="text-white/90 leading-relaxed">
+                  Explore how changes in expenses and margins affect profitability.
+                </p>
               </div>
 
-              {/* Feature 3 */}
-              <div className="flex gap-3">
-                <div className="flex-shrink-0 w-14 h-14 bg-[#1a4278] rounded-xl flex items-center justify-center">
-                  <Percent className="w-7 h-7" />
+              <div className="flex gap-4">
+                <div className="flex-shrink-0 w-12 h-12 bg-[#0A153C] rounded-lg flex items-center justify-center">
+                  <Target className="w-6 h-6 text-white" />
                 </div>
-                <div>
-                  <h3 className="text-xl font-semibold mb-2">Understand Your Margins. Critical to know!</h3>
-                  <p className="text-blue-100 leading-relaxed text-base">
-                    Enter your COGS % and variable costs % so we can calculate your Contribution Margin 'CM%'.<br />
-                    CM% is how much of every revenue dollar is able to be applied to coivering your "operating nut"
-                  </p>
-                </div>
-              </div>
-
-              {/* Feature 4 */}
-              <div className="flex gap-3">
-                <div className="flex-shrink-0 w-14 h-14 bg-[#1a4278] rounded-xl flex items-center justify-center">
-                  <Calculator className="w-7 h-7" />
-                </div>
-                <div>
-                  <h3 className="text-xl font-semibold mb-2">See Your Required Revenue</h3>
-                  <p className="text-blue-100 leading-relaxed text-base">
-                    Find out exactly how much revenue you need to break even and hit your profit goal.
-                  </p>
-                </div>
+                <p className="text-white/90 leading-relaxed">
+                  Set more informed revenue and profit targets.
+                </p>
               </div>
             </div>
           </div>
 
-          <div className="bg-[#1a4278] rounded-xl p-6 mt-12">
-            <p className="text-blue-50 leading-relaxed text-base">
-              Your data is private and saved automatically. Access your calculator from any device.
-            </p>
-          </div>
+          <p className="text-sm text-white/70 mt-12">
+            Part of TAB Tools.
+          </p>
         </div>
 
-        {/* Right Side - Sign In Form */}
-        <div className="lg:w-1/2 flex items-center justify-center p-12 bg-white">
-
+        {/* Right panel - access form */}
+        <div className="lg:w-1/2 flex items-center justify-center p-8 lg:p-12 bg-white">
           <div className="w-full max-w-md">
-            <div className="text-center mb-10">
+            <div className="text-center mb-8">
               <img
                 src={`${import.meta.env.BASE_URL}tab_logo_-_2_color_-_small.jpg`}
                 alt="TAB - The Alternative Board"
-                className="h-20 w-auto mx-auto mb-8"
+                className="h-16 w-auto mx-auto mb-8"
               />
-              <h2 className="text-4xl font-bold text-slate-900 mb-4">Get Started</h2>
-              <p className="text-slate-600 text-lg">
-                Enter your email to access your calculator
+              <h2 className="text-3xl font-bold text-slate-900 mb-3">Get Started</h2>
+              <p className="text-slate-600">
+                Enter your email to access your tool.
               </p>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-5">
               <div>
-                <label htmlFor="email" className="block text-base font-semibold text-slate-700 mb-2">
+                <label htmlFor="email" className="block text-sm font-semibold text-slate-700 mb-2">
                   Email Address
                 </label>
                 <input
@@ -124,33 +111,47 @@ function SignIn({ onSignIn }: SignInProps) {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
                   required
-                  className="w-full px-4 py-3.5 border-2 border-slate-200 rounded-lg focus:border-[#267ffc] focus:outline-none text-slate-900 placeholder-slate-400 text-base"
+                  className="w-full px-4 py-3 border-2 border-slate-200 rounded-lg focus:border-[#002F5A] focus:outline-none text-slate-900 placeholder-slate-400"
                 />
               </div>
 
-              <p className="text-sm text-slate-500 text-center">
-                No password or verification needed - instant access
+              <label htmlFor="marketing-opt-in" className="flex items-start gap-3 text-sm text-slate-600 cursor-pointer">
+                <input
+                  id="marketing-opt-in"
+                  type="checkbox"
+                  checked={marketingOptIn}
+                  onChange={(e) => setMarketingOptIn(e.target.checked)}
+                  className="mt-0.5 w-4 h-4 flex-shrink-0 accent-[#002F5A]"
+                />
+                <span>{MARKETING_CHECKBOX_TEXT}</span>
+              </label>
+
+              <p className="text-xs text-slate-500">
+                Email updates are optional. You can unsubscribe at any time.
+              </p>
+
+              <p className="text-xs text-slate-500">
+                By continuing, you agree that TAB may process the personal data you provide in
+                order to grant you access to this tool, in accordance with the{' '}
+                <a
+                  href={PRIVACY_POLICY_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#002F5A] underline hover:text-[#0A153C]"
+                >
+                  TAB Privacy Policy
+                </a>
+                .
               </p>
 
               <button
                 type="submit"
                 disabled={isLoading || !email}
-                className="w-full bg-[#000763] text-white py-4 rounded-lg font-semibold text-lg hover:bg-[#001a99] transition-colors disabled:cursor-not-allowed"
+                className="w-full bg-[#0A153C] text-white py-3.5 rounded-lg font-semibold hover:bg-[#131f56] transition-colors disabled:cursor-not-allowed disabled:opacity-70"
               >
                 {isLoading ? 'Loading...' : 'Continue'}
               </button>
             </form>
-
-            {/* Mobile TAB Calculator Title */}
-            <div className="lg:hidden mt-12 text-center">
-              <div className="flex items-center justify-center gap-2 text-[#267ffc] mb-4">
-                <Calculator className="w-6 h-6" />
-                <span className="font-semibold text-base">TAB Break-Even Calculator</span>
-              </div>
-              <p className="text-base text-slate-600">
-                Calculate your business success with real-time financial insights
-              </p>
-            </div>
           </div>
         </div>
       </div>
