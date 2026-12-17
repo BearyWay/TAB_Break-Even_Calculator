@@ -32,60 +32,8 @@ function SignIn({ onSignIn }: SignInProps) {
   return (
     <div className="min-h-screen flex items-center justify-center p-4 bg-[#E8EDF2]">
       <div className="w-full max-w-[1040px] bg-white rounded-xl shadow-lg overflow-hidden flex flex-col lg:flex-row">
-        {/* Left panel - Denim Blue inset */}
-        <div className="lg:w-1/2 bg-[#002F5A] text-white p-8 lg:p-12 flex flex-col justify-between">
-          <div>
-            <div className="flex items-center gap-3 mb-6">
-              <span className="w-12 h-12 rounded-lg bg-[#0A153C] flex items-center justify-center">
-                <Calculator className="w-7 h-7 text-white" />
-              </span>
-              <span className="text-lg font-semibold text-white/90">
-                Break-Even Calculator
-              </span>
-            </div>
-
-            <h1 className="text-3xl lg:text-[40px] leading-[1.2] font-bold mb-4">
-              Know When Your Business Becomes Profitable.
-            </h1>
-            <div className="w-16 h-1.5 bg-[#F78F3F] rounded-full mb-10"></div>
-
-            <div className="space-y-6">
-              <div className="flex gap-4">
-                <div className="flex-shrink-0 w-12 h-12 bg-[#0A153C] rounded-lg flex items-center justify-center">
-                  <TrendingUp className="w-6 h-6 text-white" />
-                </div>
-                <p className="text-white/90 leading-relaxed">
-                  Understand how much revenue you need to cover your costs.
-                </p>
-              </div>
-
-              <div className="flex gap-4">
-                <div className="flex-shrink-0 w-12 h-12 bg-[#0A153C] rounded-lg flex items-center justify-center">
-                  <BarChart3 className="w-6 h-6 text-white" />
-                </div>
-                <p className="text-white/90 leading-relaxed">
-                  Explore how changes in expenses and margins affect profitability.
-                </p>
-              </div>
-
-              <div className="flex gap-4">
-                <div className="flex-shrink-0 w-12 h-12 bg-[#0A153C] rounded-lg flex items-center justify-center">
-                  <Target className="w-6 h-6 text-white" />
-                </div>
-                <p className="text-white/90 leading-relaxed">
-                  Set more informed revenue and profit targets.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <p className="text-sm text-white/70 mt-12">
-            Part of TAB Tools.
-          </p>
-        </div>
-
-        {/* Right panel - access form */}
-        <div className="lg:w-1/2 flex items-center justify-center p-8 lg:p-12 bg-white">
+        {/* Email access form (left on desktop, first on mobile) */}
+        <div className="lg:w-1/2 flex items-center justify-center p-8 lg:p-12 bg-white order-2 lg:order-1">
           <div className="w-full max-w-md">
             <div className="text-center mb-8">
               <img
@@ -153,6 +101,58 @@ function SignIn({ onSignIn }: SignInProps) {
               </button>
             </form>
           </div>
+        </div>
+
+        {/* Break-Even section (right on desktop, second on mobile) */}
+        <div className="lg:w-1/2 bg-[#002F5A] text-white p-8 lg:p-12 flex flex-col justify-between order-1 lg:order-2">
+          <div>
+            <div className="flex items-center gap-3 mb-6">
+              <span className="w-12 h-12 rounded-lg bg-[#0A153C] flex items-center justify-center">
+                <Calculator className="w-7 h-7 text-white" />
+              </span>
+              <span className="text-lg font-semibold text-white/90">
+                Break-Even Calculator
+              </span>
+            </div>
+
+            <h1 className="text-3xl lg:text-[40px] leading-[1.2] font-bold mb-4">
+              Know When Your Business Becomes Profitable.
+            </h1>
+            <div className="w-16 h-1.5 bg-[#F78F3F] rounded-full mb-10"></div>
+
+            <div className="space-y-6">
+              <div className="flex gap-4">
+                <div className="flex-shrink-0 w-12 h-12 bg-[#0A153C] rounded-lg flex items-center justify-center">
+                  <TrendingUp className="w-6 h-6 text-white" />
+                </div>
+                <p className="text-white/90 leading-relaxed">
+                  Understand how much revenue you need to cover your costs.
+                </p>
+              </div>
+
+              <div className="flex gap-4">
+                <div className="flex-shrink-0 w-12 h-12 bg-[#0A153C] rounded-lg flex items-center justify-center">
+                  <BarChart3 className="w-6 h-6 text-white" />
+                </div>
+                <p className="text-white/90 leading-relaxed">
+                  Explore how changes in expenses and margins affect profitability.
+                </p>
+              </div>
+
+              <div className="flex gap-4">
+                <div className="flex-shrink-0 w-12 h-12 bg-[#0A153C] rounded-lg flex items-center justify-center">
+                  <Target className="w-6 h-6 text-white" />
+                </div>
+                <p className="text-white/90 leading-relaxed">
+                  Set more informed revenue and profit targets.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <p className="text-sm text-white/70 mt-12">
+            Part of TAB Tools.
+          </p>
         </div>
       </div>
     </div>
