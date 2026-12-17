@@ -38,10 +38,8 @@ export function submitHubSpotRegistration(
 
   const legalConsentOptions = {
     consent: {
-      consentToProcess: {
-        text: PROCESSING_NOTICE_TEXT,
-        value: true,
-      },
+      consentToProcess: true,
+      text: PROCESSING_NOTICE_TEXT,
       communicationsConsent: marketingOptIn
         ? [
             {
